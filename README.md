@@ -34,4 +34,8 @@ Documentação: https://vercel.com/docs/builds/configure-a-build
 
 Conteúdo, links de WhatsApp e condições dos imóveis ficam em `index.html`. Atualize valores e disponibilidade antes de divulgar campanhas. Preserve as licenças de terceiros incluídas em `assets/`.
 
+## Licença e marcas
+
+O código deste projeto é distribuído sob a licença MIT (veja `LICENSE`). A licença **não** cobre as marcas e identidades visuais: o logotipo e o nome da Falcão Dev (`ofalcaodev.svg`) e a marca fictícia Nova Enseada Imóveis (`logo-nova-enseada.svg`) não podem ser reutilizados como identidade própria sem autorização. Bibliotecas e imagem de terceiros mantêm suas licenças originais.
+
 Desenvolvido por [Falcão Dev](https://ofalcaodev.com.br).
