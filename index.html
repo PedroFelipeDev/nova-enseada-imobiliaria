@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1411">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Nova Enseada Imóveis — Seu próximo endereço começa aqui</title>
+<script>
+/* adds .is-entering only when the entrance can actually run; failsafe shows the static page after 2.6 s */
+(function(d){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'animate' in Element.prototype){d.classList.add('is-entering');setTimeout(function(){if(!window.__soscaleEntrance)d.classList.remove('is-entering')},4000);}}catch(e){}})(document.documentElement);
+</script>
+<style>
+@font-face{font-family:"Hanken";src:url(assets/hanken-variable.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"JBMono";src:url(assets/jb-mono-variable.woff2) format("woff2");font-weight:100 800;font-display:block}
+:root{
+  --u:min(calc(100vw / 1280),calc(100vh / 640));
+  --u:min(calc(100vw / 1280),calc(100svh / 640));
+  --frame-w:calc(1280 * var(--u));
+  --frame-x:calc(50% - 640 * var(--u));
+  --cu:var(--u);--hb:var(--u);--tb:var(--u);--nu:var(--u);
+  --layout:desktop;
+  --strip-top:calc(120 * var(--u));
+  --strip-w:var(--frame-w);
+  --strip-bot:calc(10 * var(--u));
+  --brand:#c9a46a;--lilac:#efdcb8;--green:#00B67A;--nav:#c6cec8;--ink:#0d1411;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:#0d1411;overflow-x:clip;scroll-behavior:smooth}
+body{min-height:100%;background:#0d1411;overflow-x:clip}
+body{font-family:"Hanken",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
+a{color:inherit;text-decoration:none}
+.preloader{position:fixed;inset:0;z-index:100;background:#0d1411;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.16,1,.3,1),visibility 0s linear 0s}
+.preloader.is-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),visibility 0s linear .7s}
+.preloader-inner{width:min(62vw,300px);display:grid;justify-items:center;gap:26px}
+.preloader-logo{display:block;width:100%;height:auto;filter:brightness(0) invert(1);clip-path:inset(0 100% 0 0);animation:logo-draw 1.45s cubic-bezier(.76,0,.24,1) .12s forwards}
+@keyframes logo-draw{to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.preloader-logo{animation:none;clip-path:none}.preloader,.preloader.is-done{transition:none}}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:2px}
+.stage{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#0d1411;isolation:isolate}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 50%;z-index:0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.photo.is-placed{inset:auto;object-fit:fill;max-width:none}
+.lift{position:absolute;left:0;right:0;top:0;height:var(--band-h,calc(320 * var(--u)));z-index:1;pointer-events:none;background:rgba(150,118,104,.30);mix-blend-mode:screen}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:none}
+.band{position:absolute;left:0;right:0;top:0;z-index:2;display:grid;
+  grid-template-columns:1fr var(--strip-w) 1fr;
+  grid-template-rows:var(--strip-top) calc(var(--strip-w) * 190 / 1280) var(--strip-bot)}
+.band>span{background:#0d1411}
+.band .band-top,.band .band-bot{grid-column:1/-1}
+.band h1{grid-column:2;grid-row:2;position:relative;font-size:0;line-height:0}
+.band svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.nav{position:absolute;top:0;left:var(--frame-x);width:var(--frame-w);height:calc(100 * var(--u));z-index:4}
+.nav .col{position:absolute;font-weight:250;font-size:calc(14.286 * var(--nu));line-height:calc(18 * var(--nu));white-space:nowrap;color:var(--nav)}
+.nav .col a{display:inline-block;letter-spacing:calc(var(--ls) * var(--nu));transition:opacity .15s}
+.nav .col a:hover{opacity:.6}
+.tagline{position:absolute;left:calc(509 * var(--u));top:calc(11.357 * var(--u));font-weight:250;font-size:calc(14.286 * var(--nu));line-height:calc(14.286 * var(--nu));letter-spacing:calc(-1.532 * var(--nu));word-spacing:calc(3.44 * var(--nu));white-space:nowrap;color:var(--nav)}
+.cta{position:absolute;left:calc(1067.5 * var(--u));top:calc(9.5 * var(--u));width:calc(199.5 * var(--cu));height:calc(28.5 * var(--cu));background:var(--brand);color:#fff;border-radius:calc(2 * var(--cu));white-space:nowrap;transition:filter .15s}
+.cta b{font-weight:inherit}
+.cta:hover{filter:brightness(1.06)}
+.cta svg{position:absolute;left:calc(10 * var(--cu));top:calc(10 * var(--cu));width:calc(10 * var(--cu));height:calc(10 * var(--cu))}
+.cta span{position:absolute;left:calc(25.5 * var(--cu));top:calc(8.357 * var(--cu));font-weight:280;font-size:calc(14.286 * var(--cu));line-height:calc(14.286 * var(--cu));letter-spacing:calc(-1.042 * var(--cu));word-spacing:calc(3.2 * var(--cu))}
+.menu-btn{display:none}
+.nav-links{display:contents}
+.copy{position:absolute;left:var(--frame-x);width:var(--frame-w);bottom:0;height:calc(100 * var(--u));z-index:3}
+.headline{position:absolute;left:calc(378 * var(--u));top:calc(21.715 * var(--u));font-weight:290;font-size:calc(28.571 * var(--hb));line-height:calc(28.571 * var(--hb));letter-spacing:calc(-0.896 * var(--hb));word-spacing:calc(5.62 * var(--hb));white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lid{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+.is-entering .lid{opacity:1}
+.is-entering :is(.nav .col,.menu-btn,.nav-brand,.tagline,.cta,.headline){opacity:0}
+@media (max-width:1074.98px),(max-height:537.98px){
+  :root{
+    --layout:tablet;
+    --pad:clamp(20px,3.2vw,32px);
+    --nu:1px;--cu:1px;--hb:1px;--tb:1px;
+    --head-h:72px;
+    --strip-top:var(--head-h);
+    --strip-w:min(100vw,calc((100svh - var(--head-h)) * .3 * 1280 / 190));
+    --strip-bot:calc(var(--strip-w) * 10 / 1280);
+  }
+  .nav{left:0;width:100%;height:var(--head-h);padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:16px}
+  .menu-btn{display:inline-flex;justify-self:start;align-items:center;gap:10px;min-height:44px;background:none;border:0;color:var(--nav);font-family:inherit;font-weight:250;font-size:calc(14.286 * var(--nu));line-height:1;letter-spacing:calc(-1.252 * var(--nu));cursor:pointer;padding:0 8px 0 0;-webkit-tap-highlight-color:transparent}
+  .menu-btn i{position:relative;display:block;width:18px;height:7px}
+  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .22s ease}
+  .menu-btn i::before{top:0}
+  .menu-btn i::after{bottom:0}
+  .nav.is-open .menu-btn i::before{transform:translateY(3px) rotate(45deg)}
+  .nav.is-open .menu-btn i::after{transform:translateY(-3px) rotate(-45deg)}
+  .tagline{position:static;justify-self:center}
+  .cta{position:relative;left:auto;top:auto;justify-self:end;flex:none}
+  .cta::after{content:"";position:absolute;inset:-8px -6px}
+  .nav-links{display:grid;position:absolute;top:var(--head-h);left:0;right:0;z-index:5;grid-template-columns:repeat(3,max-content);column-gap:clamp(40px,7vw,88px);padding:0 var(--pad) 24px;background:#0d1411;
+    visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .26s cubic-bezier(.2,.7,.2,1),visibility 0s linear .26s}
+  .nav.is-open .nav-links{visibility:visible;clip-path:inset(0);transition:clip-path .26s cubic-bezier(.2,.7,.2,1)}
+  .nav .col{position:static}
+  .nav .col a{padding:12px 0}
+  .copy{left:0;width:100%;height:auto;bottom:calc(15 * var(--tb) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:calc(15.7 * var(--hb));padding:0 var(--pad)}
+  .headline{position:relative;left:auto;top:auto}
+}
+@media (max-width:559.98px){
+  :root{
+    --layout:mobile;
+    --pad:clamp(14px,4.2vw,22px);
+    --head-h:64px;
+    --tag-row:30px;
+    --cu:min(1px,calc((100vw - 2 * var(--pad) - 88px) / 199.5));
+    --hb:min(1.1px,calc((100vw - 2 * var(--pad)) / 300));
+    --tb:min(1px,calc((100vw - 2 * var(--pad)) / 322));
+    --strip-top:calc(var(--head-h) + var(--tag-row));
+    --strip-w:calc((100vw - 2 * var(--pad)) * 1280 / 1259);
+    --strip-bot:10px;
+  }
+  .nav{height:auto;grid-template-columns:1fr auto;grid-template-rows:var(--head-h) var(--tag-row);column-gap:12px}
+  .menu-btn{grid-column:1;grid-row:1}
+  .cta{grid-column:2;grid-row:1}
+  .tagline{grid-column:1/-1;grid-row:2;align-self:start;justify-self:center;margin-top:2px}
+  .nav-links{column-gap:clamp(12px,5vw,40px);padding-bottom:20px}
+  .copy{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 6px);gap:16px}
+  .headline{white-space:normal;text-align:center;text-wrap:balance;max-width:calc(318 * var(--hb));line-height:1.08}
+  .lift{background:rgba(150,118,104,.52)}
+}
+@media (hover:none){.nav .col a:hover{opacity:1}.cta:hover{filter:none}}
+@media (prefers-reduced-motion:reduce){.nav-links,.nav.is-open .nav-links,.menu-btn i::before,.menu-btn i::after{transition:none}}
+
+/* Nova Enseada: the original hierarchy with the real estate identity. */
+:root{--strip-bot:calc(38 * var(--u))}
+.photo{object-position:50% 100%}
+.lift{background:rgba(150,118,104,.12)}
+.shade{background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 32%)}
+.band svg text{font-family:"Hanken",sans-serif;font-weight:900}
+.brand-subtitle{position:absolute;top:calc(100% + 7 * var(--u));left:0;width:100%;color:#c6cec8;text-align:center;font-size:calc(13 * var(--u));line-height:1;letter-spacing:calc(7 * var(--u));font-weight:250}
+.brand-logo{position:absolute;left:calc(var(--frame-x) + 24 * var(--u));bottom:calc(23 * var(--u));width:calc(112 * var(--u));height:auto;z-index:3;filter:brightness(0) invert(1);opacity:.85}
+.headline{left:0;width:100%;text-align:center}
+@media (max-width:1074.98px),(max-height:537.98px){
+ :root{--strip-bot:30px}
+ .brand-subtitle{top:calc(100% + 6px);font-size:11px;letter-spacing:5px}
+ .brand-logo{left:var(--pad);bottom:auto;top:calc(var(--band-h) + 20px);width:88px}
+ .headline{width:auto;font-size:clamp(18px,3vw,28.571px)}
+ .copy{bottom:28px}
+}
+@media (max-width:559.98px){
+ :root{--strip-bot:28px}
+ .brand-logo{left:var(--pad);bottom:auto;top:calc(var(--band-h) + 20px);width:88px}
+ .headline{font-size:calc(28.571 * var(--hb))}
+ .copy{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 6px)}
+ .photo{object-position:50% 50%}
+ .nav-links{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+ .nav .col{font-size:12px}
+ .nav .col a{white-space:normal;letter-spacing:-.45px}
+}
+/* Property showcase — the hero's black canvas, precise type and blue accents. */
+.properties{max-width:none;margin:auto;padding:104px max(32px,calc((100vw - 1376px) / 2)) 72px;scroll-margin-top:24px}
+.properties-heading{display:grid;grid-template-columns:1fr 280px;align-items:end;gap:48px;margin-bottom:48px}
+.properties h2{font-size:clamp(40px,5.8vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:850;text-transform:uppercase;max-width:900px}
+.properties-intro{font-size:17px;line-height:1.5;font-weight:250;color:#c6cec8}
+.property-toolbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a3831;padding:22px 0 28px;gap:24px}
+.property-tabs{display:flex;gap:8px}
+.property-tab{font:400 14px "Hanken",sans-serif;text-transform:uppercase;border:1px solid #3d4f45;border-radius:2px;color:#c6cec8;background:transparent;padding:12px 23px;min-height:44px;cursor:pointer;transition:background .18s,border-color .18s}
+.property-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:white}
+.property-count{font-size:13px;font-weight:250;color:#c6cec8}
+.property-feature{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.property-visual{position:relative;min-width:0;align-self:start}
+.property-image-button{display:block;position:relative;width:100%;border:0;background:#17211c;color:white;text-align:left;cursor:zoom-in;overflow:hidden}
+.property-image-button img{display:block;width:100%;height:auto;aspect-ratio:1.3;object-fit:cover;object-position:center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.property-image-button:hover img{transform:scale(1.025)}
+.photo-action{position:absolute;right:16px;bottom:16px;padding:10px 14px;font:400 12px "Hanken",sans-serif;letter-spacing:.02em;background:#0d1411dd;color:white}
+.property-location{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:13px;line-height:1.4;color:#c6cec8;font-weight:250}
+.property-location span:last-child{white-space:nowrap}
+.property-details{display:flex;flex-direction:column;align-items:start;padding:4px 0 0}
+.property-details h3{font-size:clamp(36px,3.8vw,52px);line-height:1.04;font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+.property-status{font-size:13px;line-height:1.4;font-weight:400;letter-spacing:.04em;color:#c6cec8;margin:0 0 16px}
+.property-address{font-size:16px;line-height:1.5;font-weight:250;color:#c6cec8;max-width:38ch}
+.property-specs{display:flex;flex-wrap:wrap;gap:10px 24px;margin:26px 0 24px;padding-bottom:22px;width:100%;border-bottom:1px solid #2a3831;font-size:14px;font-weight:300}
+.unit-options{display:flex;gap:20px;margin-bottom:20px}
+.unit-option{font:400 14px "Hanken",sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:#a3afa8;padding:8px 0;cursor:pointer;min-height:44px}
+.unit-option[aria-pressed="true"]{color:#fff;border-color:var(--brand)}
+.property-price{font-size:clamp(30px,3vw,40px);line-height:1.1;font-weight:400;letter-spacing:-.025em;margin:4px 0 18px}
+.price-label{font-size:13px;font-weight:250;color:#c6cec8}
+.payment-flow{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;margin-bottom:24px}
+.payment-flow dt{font-size:13px;color:#c6cec8;font-weight:250;margin-bottom:4px}
+.payment-flow dd{font-size:18px;font-weight:400}
+.property-link{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;background:var(--brand);color:#fff;border-radius:2px;padding:17px 20px;font-size:14px;line-height:1.2;text-transform:uppercase;transition:filter .18s}
+.property-link svg{width:16px;height:16px;flex:none}
+.property-link:hover{filter:brightness(1.12)}
+.property-note{font-size:12px;line-height:1.5;color:#a3afa8;font-weight:250;margin-top:12px}
+.rental-empty{padding:72px 0 88px;max-width:660px}
+.rental-empty h3{font-size:clamp(30px,4vw,48px);line-height:1.1;font-weight:500;letter-spacing:-.025em;margin-bottom:18px}
+.rental-empty p{font-size:18px;line-height:1.5;color:#c6cec8;font-weight:250;margin-bottom:28px}
+.rental-empty .property-link{max-width:360px}
+.property-contact{margin-top:64px;padding-top:30px;border-top:1px solid #2a3831;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.property-contact p{font-size:20px;line-height:1.3;font-weight:250;max-width:40ch}
+.contact-link{font-size:14px;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--brand);padding:10px 0}
+.photo-dialog{margin:auto;border:1px solid #2a3831;background:#0d1411;color:white;max-width:min(1200px,94vw);max-height:94svh;padding:0}
+.photo-dialog::backdrop{background:#0d1411dd}
+.photo-dialog img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain}
+.photo-dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 20px;font-size:14px}
+.photo-close{font:400 14px "Hanken",sans-serif;padding:12px 16px;border:1px solid #4c6055;background:#0d1411;color:#fff;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:1074.98px){.properties{padding:76px 24px 56px}.properties-heading{grid-template-columns:1fr 230px;gap:32px}.property-feature{gap:26px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.property-image-button img{aspect-ratio:.85}.property-specs{gap:10px 18px}}
+@media(max-width:699.98px){.properties{padding:64px 20px 40px}.properties-heading{grid-template-columns:1fr;gap:24px;margin-bottom:32px}.properties-intro{max-width:36ch}.property-toolbar{padding:18px 0 24px}.property-tab{padding:12px 20px}.property-feature{grid-template-columns:1fr;gap:28px}.property-image-button img{aspect-ratio:1.12}.property-location{font-size:12px}.property-details h3{font-size:40px}.property-address{max-width:100%}.property-price{font-size:36px}.property-contact{align-items:start;flex-direction:column;margin-top:48px}.property-contact p{font-size:22px}.photo-dialog-bar{padding:12px;gap:12px}.photo-dialog{max-width:96vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.property-image-button img,.property-link,.property-tab{transition:none}}
+
+/* Scroll transition: native layout remains usable before motion initializes. */
+html.motion-ready{scroll-behavior:auto}
+.stage::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#0d1411;opacity:var(--transition-shade,0)}
+.properties{position:relative;z-index:2;background:#0d1411;scroll-margin-top:0;transform-origin:50% 0}
+.photo-dialog{overscroll-behavior:contain}
+
+/* Kept outside the pinned hero so the header stays fixed throughout the page. */
+:root{--nav-height:calc(100 * var(--u))}
+.site-header{position:fixed;inset:0 0 auto;height:var(--nav-height);background:#0d1411;z-index:20;border-bottom:1px solid transparent;transition:border-color .55s ease}
+.site-header.has-brand{border-bottom-color:#1f2b25}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+#imoveis,#contato{scroll-margin-top:var(--nav-height)}
+@media(max-width:1074.98px),(max-height:537.98px){:root{--nav-height:var(--head-h)}}
+@media(max-width:559.98px){:root{--nav-height:calc(var(--head-h) + var(--tag-row))}}
+
+/* A quiet brand signature remains visible in the persistent navigation. */
+.nav-brand{position:absolute;left:calc(584 * var(--u));top:calc(8 * var(--u));width:calc(112 * var(--u));display:block}
+.nav-brand img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.nav-brand-name{display:none}
+.tagline{top:calc(64 * var(--u))}
+@media(max-width:1074.98px),(max-height:537.98px){
+ .nav-brand{position:static;grid-column:2;grid-row:1;justify-self:center;width:108px}
+ .nav .tagline{display:none}
+ .nav .cta{grid-column:3;grid-row:1}
+}
+@media(max-width:559.98px){
+ .nav-brand{grid-column:1/-1;grid-row:2;width:auto;align-self:start;margin-top:1px;line-height:18px;white-space:nowrap}
+ .nav-brand img{display:none}
+ .nav-brand-name{display:inline;font-size:13px;letter-spacing:1.3px;font-weight:500;color:#fff}
+ .nav-brand-name span{font-size:11px;letter-spacing:2px;font-weight:250;color:#c6cec8;margin-left:8px}
+ .nav .cta{grid-column:2}
+}
+
+/* Reveal the fixed header's brand only after the next section covers the hero. */
+.nav-brand{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1),visibility 0s linear .55s}
+.site-header.has-brand .nav-brand{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .55s ease,transform .65s cubic-bezier(.16,1,.3,1),visibility 0s}
+.site-header .tagline{transition:top .65s cubic-bezier(.16,1,.3,1)}
+.site-header:not(.has-brand) .tagline{top:calc(11.357 * var(--u))}
+@media(max-width:1074.98px),(max-height:537.98px){
+ .site-header:not(.has-brand) .tagline{display:block;grid-column:2;grid-row:1}
+}
+@media(max-width:559.98px){
+ .site-header:not(.has-brand) .tagline{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:1074.98px),(max-height:537.98px){
+ .site-header .nav .tagline{display:block;grid-column:2;grid-row:1;opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+ .site-header.has-brand .nav .tagline{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+}
+@media(max-width:559.98px){.site-header .nav .tagline{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.site-header .nav-brand,.site-header.has-brand .nav-brand,.site-header .nav .tagline,.site-header.has-brand .nav .tagline{transition:none;transform:none}}
+
+/* Brand trust: the same black canvas, open grid and restrained blue accents. */
+.differences{padding:88px max(32px,calc((100vw - 1376px) / 2)) 96px;background:#0d1411;position:relative;z-index:2;scroll-margin-top:var(--nav-height)}
+.differences-heading{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:end;margin-bottom:64px}
+.differences h2{font-size:clamp(40px,5.8vw,80px);line-height:.98;letter-spacing:-.035em;font-weight:850;text-transform:uppercase}
+.differences-intro{font-size:17px;line-height:1.5;font-weight:250;color:#c6cec8;max-width:30ch}
+.differences-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.difference-item{border-top:1px solid var(--brand);padding:28px 0 0}
+.difference-item h3{font-size:clamp(26px,2.7vw,36px);line-height:1.1;letter-spacing:-.025em;font-weight:400;margin-bottom:24px}
+.difference-item p{font-size:17px;line-height:1.65;font-weight:250;color:#c6cec8;max-width:34ch}
+.differences-contact{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-top:64px;padding-top:32px;border-top:1px solid #2a3831}
+.differences-contact p{font-size:24px;line-height:1.3;font-weight:250;max-width:29ch}
+.differences-contact .property-link{max-width:320px;flex:none}
+@media(max-width:1074.98px){.differences{padding:72px 24px 80px}.differences-heading{grid-template-columns:minmax(0,1fr) 230px;gap:32px}.differences-grid{gap:28px}.difference-item p{font-size:16px}}
+@media(max-width:699.98px){.differences{padding:56px 20px 64px}.differences-heading{grid-template-columns:1fr;gap:24px;margin-bottom:40px}.differences-intro{max-width:36ch}.differences-grid{grid-template-columns:1fr;gap:36px}.difference-item{padding-top:24px}.difference-item h3{font-size:30px;margin-bottom:16px}.difference-item p{font-size:17px;max-width:100%}.differences-contact{flex-direction:column;align-items:start;margin-top:44px;padding-top:28px;gap:24px}.differences-contact .property-link{max-width:none}}
+@media(max-width:699.98px) and (prefers-reduced-motion:no-preference){.motion-ready .differences-grid{row-gap:64px}}
+
+.whatsapp-float{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:#25d366;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s ease,filter .2s ease}
+.whatsapp-float img{display:block;width:32px;height:32px;filter:brightness(0) invert(1)}
+.whatsapp-float:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.whatsapp-float:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:50%}
+@media(max-width:699.98px){.whatsapp-float{width:56px;height:56px;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom))}.whatsapp-float img{width:30px;height:30px}.differences{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}.whatsapp-float:hover{transform:none}}
+
+.process{position:relative;z-index:2;background:#0d1411;padding:96px max(32px,calc((100vw - 1376px) / 2)) 112px;scroll-margin-top:var(--nav-height)}
+.process-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start}
+.process-heading h2{font-size:clamp(40px,4.7vw,64px);line-height:1.02;font-weight:850;letter-spacing:-.035em;text-transform:uppercase;max-width:100%}
+.process-heading p{font-size:17px;line-height:1.6;font-weight:250;color:#c6cec8;max-width:34ch;margin:28px 0 32px}
+.process-heading .property-link{max-width:320px}
+.process-steps{list-style:none;counter-reset:process;min-width:0}
+.process-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px;min-height:260px;border-top:1px solid #2a3831;padding:32px 0;counter-increment:process}
+.process-step::before{content:counter(process,decimal-leading-zero);color:#c9a46a;font-size:30px;line-height:1.2;font-weight:400;letter-spacing:-.02em}
+.process-step h3{font-size:30px;line-height:1.13;font-weight:400;letter-spacing:-.025em;margin-bottom:18px;max-width:20ch}
+.process-step p{font-size:17px;line-height:1.65;font-weight:250;color:#c6cec8;max-width:36ch}
+@media(min-width:700px) and (min-height:650px){.process-heading{position:sticky;top:calc(var(--nav-height) + 40px)}}
+@media(max-width:1074.98px){.process{padding:76px 24px 104px}.process-layout{gap:40px}.process-step{gap:16px;grid-template-columns:36px minmax(0,1fr)}.process-step h3{font-size:27px}.process-step p{font-size:16px}}
+@media(max-width:699.98px){.process{padding:64px 20px 112px}.process-layout{grid-template-columns:1fr;gap:44px}.process-heading h2{font-size:40px;max-width:100%}.process-heading p{margin:24px 0 28px;max-width:36ch}.process-heading .property-link{max-width:none}.process-step{grid-template-columns:32px minmax(0,1fr);gap:16px;padding:28px 0;min-height:280px}.process-step h3{font-size:28px;margin-bottom:18px}.process-step p{font-size:17px;max-width:none}.process-step::before{font-size:27px}}
+
+.faq{position:relative;z-index:2;background:#0d1411;min-height:calc(100svh - var(--nav-height));padding:88px max(32px,calc((100vw - 1376px) / 2)) 112px;scroll-margin-top:var(--nav-height)}
+.faq-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:start}
+.faq-heading h2{font-size:clamp(40px,4.7vw,64px);font-weight:850;line-height:1.02;letter-spacing:-.035em;text-transform:uppercase}
+.faq-heading p{font-size:17px;line-height:1.6;font-weight:250;color:#c6cec8;max-width:31ch;margin:28px 0}
+.faq-help{display:inline-block;font-size:14px;text-transform:uppercase;border-bottom:1px solid var(--brand);padding:10px 0}
+.faq-list{min-width:0;border-bottom:1px solid #2a3831;padding-bottom:8px}
+.faq-item{border-top:1px solid #2a3831}
+.faq-question{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;min-height:76px;cursor:pointer;font-size:22px;line-height:1.3;font-weight:400;letter-spacing:-.015em}
+.faq-question::-webkit-details-marker{display:none}
+.faq-question::marker{content:""}
+.faq-question svg{width:22px;height:22px;flex:none;color:#dcc08f}
+.faq-plus-vertical{transform-origin:10px 10px;transition:transform .3s ease}
+.faq-item[open] .faq-plus-vertical,.faq-item[data-expanded="true"] .faq-plus-vertical{transform:scaleY(0)}
+.faq-item[data-expanded="false"] .faq-plus-vertical{transform:scaleY(1)}
+.faq-answer{padding:0 46px 28px 0;font-size:16px;line-height:1.7;font-weight:250;color:#c6cec8}
+.faq-answer p{max-width:60ch}
+.faq-answer a{display:inline-block;margin-top:18px;color:#fff;text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:6px;padding:6px 0;font-size:14px;font-weight:400}
+@media(hover:hover){.faq-question:hover{color:#efdcb8}.faq-help:hover,.faq-answer a:hover{color:#efdcb8}}
+@media(min-width:700px) and (min-height:650px){.faq-heading{position:sticky;top:calc(var(--nav-height) + 40px)}}
+@media(max-width:1074.98px){.faq{padding:72px 24px 104px}.faq-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}.faq-question{font-size:20px;gap:18px}.faq-answer{padding-right:40px}}
+@media(max-width:699.98px){.faq{padding:56px 20px 112px}.faq-layout{grid-template-columns:1fr;gap:40px}.faq-heading h2{font-size:40px}.faq-heading p{max-width:36ch;margin:24px 0 14px}.faq-question{font-size:20px;padding:24px 0;gap:16px}.faq-question svg{width:20px;height:20px}.faq-answer{padding:0 0 26px}}
+@media(prefers-reduced-motion:reduce){.faq-plus-vertical{transition:none}}
+
+.contact{position:relative;z-index:2;background:#0d1411;padding:96px max(32px,calc((100vw - 1376px) / 2)) 88px;scroll-margin-top:var(--nav-height)}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:end;gap:64px}
+.contact h2{font-size:clamp(44px,5.4vw,80px);line-height:1.02;letter-spacing:-.035em;font-weight:850;text-transform:uppercase}
+.contact-copy p{font-size:18px;font-weight:250;line-height:1.6;color:#c6cec8;max-width:30ch;margin-bottom:28px}
+.contact-whatsapp{justify-content:center;gap:14px;text-align:center}
+.contact-whatsapp img{width:23px;height:23px;flex:none;filter:brightness(0) invert(1)}
+.contact-number{display:inline-block;min-height:44px;margin-top:18px;font-size:18px;font-weight:300;line-height:1.5;color:#c6cec8;padding:4px 0}
+.contact-intents{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;margin-top:56px;padding-top:24px;border-top:1px solid #2a3831}
+.contact-intents p{color:#c6cec8;font-size:15px;font-weight:250;margin-right:auto}
+.contact-intents a{display:inline-flex;align-items:center;gap:16px;min-height:44px;font-size:14px;font-weight:400;text-transform:uppercase}
+.contact-intents svg{width:15px;height:15px;color:#dcc08f;flex:none}
+.site-footer{position:relative;z-index:2;background:#0d1411;padding:40px max(32px,calc((100vw - 1376px) / 2)) 104px;border-top:1px solid #1f2b25}
+.footer-top{display:flex;justify-content:space-between;align-items:start;gap:48px}
+.footer-brand{display:block;width:160px}
+.footer-brand img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
+.footer-description{font-size:15px;font-weight:250;color:#c6cec8;line-height:1.6;max-width:30ch;margin-top:20px}
+.footer-links{display:grid;grid-template-columns:repeat(3,max-content);gap:12px 32px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-transform:uppercase;font-weight:300;line-height:1.5;padding:10px 0}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #1f2b25;margin-top:40px;padding-top:24px}
+.footer-copyright{font-size:12px;font-weight:250;color:#a3afa8;line-height:1.6}
+.developer-credit{position:relative;display:flex;align-items:center;gap:8px;color:#a3afa8;font-size:12px;white-space:nowrap}
+.developer-credit details{position:relative}
+.developer-credit summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;cursor:pointer;list-style:none}
+.developer-credit summary::-webkit-details-marker{display:none}
+.developer-credit summary img{width:25px;height:26px;object-fit:contain}
+.developer-credit summary::after{content:"";width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(-45deg);margin:4px 3px 0}
+.developer-credit details[open] summary::after{transform:rotate(135deg);margin-top:-3px}
+.developer-links{position:absolute;bottom:calc(100% + 8px);right:0;width:168px;padding:6px;background:#121b17;border:1px solid #2a3831;border-radius:2px;box-shadow:0 8px 24px #0008;z-index:3}
+.developer-links a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 12px;color:#fff;font-size:13px}
+.developer-links a::after{content:"\2197";color:#a3afa8}
+.developer-links a:hover{background:#1e2a24}
+.footer-bottom{flex-wrap:wrap}
+.back-top{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;text-transform:uppercase;font-weight:300}
+.back-top svg{width:17px;height:17px;color:#dcc08f}
+@media(hover:hover){.contact-number:hover,.contact-intents a:hover,.footer-links a:hover,.back-top:hover{color:#efdcb8}}
+@media(max-width:1074.98px){.contact{padding:76px 24px 72px}.contact-layout{gap:32px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.contact-intents{gap:16px 28px}.contact-intents p{flex-basis:100%}.site-footer{padding:36px 24px 104px}.footer-links{gap:10px 24px}}
+@media(max-width:699.98px){.contact{padding:64px 20px 56px}.contact-layout{grid-template-columns:1fr;gap:32px}.contact h2{font-size:clamp(34px,8.8vw,48px)}.contact-copy p{font-size:17px;max-width:36ch;margin-bottom:24px}.contact-number{font-size:17px}.contact-intents{margin-top:36px;gap:4px 20px}.contact-intents p{margin-bottom:8px}.contact-intents a{font-size:13px;gap:10px}.site-footer{padding:32px 20px 104px}.footer-top{flex-direction:column;gap:28px}.footer-brand{width:144px}.footer-links{grid-template-columns:repeat(2,max-content);gap:4px 36px}.footer-bottom{flex-direction:column;align-items:start;gap:12px;margin-top:28px}.footer-copyright{max-width:34ch}}
+/* Centraliza o slogan sob a marca; translate não conflita com a animação de entrada. */
+@media (min-width:1075px) and (min-height:538px){.nav .tagline{left:50%;translate:-50% 0}}
+.brand-subtitle{text-indent:calc(7 * var(--u))}
+/* Texto escuro sobre o dourado, para manter a leitura. */
+.cta,.property-link,.property-tab[aria-selected="true"]{color:#0d1411;font-weight:600}
+.cta span{font-weight:600}
+.contact-whatsapp img{filter:brightness(0)}
+</style>
+<link rel="stylesheet" href="assets/lenis.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
+<script defer src="assets/lenis.min.js"></script>
+</head>
+<body id="topo">
+<div class="preloader" id="preloader" role="status" aria-label="Carregando Nova Enseada Imóveis">
+  <div class="preloader-inner">
+    <img class="preloader-logo" src="logo-nova-enseada.svg" alt="Nova Enseada Imóveis" width="1991" height="789">
+  </div>
+</div>
+<header class="site-header">
+  <nav class="nav" aria-label="Navegação principal">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><i aria-hidden="true"></i><span class="menu-label">MENU</span></button>
+    <div class="nav-links" id="navLinks">
+      <ul class="col" style="left:calc(7 * var(--u));top:calc(10.5 * var(--u))">
+        <li><a href="#topo" style="--ls:-1.966">INÍCIO</a></li>
+        <li><a href="#imoveis" style="--ls:-1.152">IMÓVEIS</a></li>
+      </ul>
+      <ul class="col" style="left:calc(117 * var(--u));top:calc(10.5 * var(--u))">
+        <li><a href="#sobre" style="--ls:-1.399">SOBRE</a></li>
+        <li><a href="#atendimento" style="--ls:-1.154">ATENDIMENTO</a></li>
+      </ul>
+      <ul class="col" style="left:calc(270 * var(--u));top:calc(10.5 * var(--u))">
+        <li><a href="#duvidas" style="--ls:-.8">DÚVIDAS</a></li>
+        <li><a href="#contato" style="--ls:-1.154">CONTATO</a></li>
+      </ul>
+    </div>
+    <a class="nav-brand" href="#topo" aria-label="Nova Enseada Imóveis — início">
+      <img src="logo-nova-enseada.svg" alt="Nova Enseada Imóveis" width="1991" height="789">
+      <span class="nav-brand-name" aria-hidden="true">NOVA ENSEADA <span>IMÓVEIS</span></span>
+    </a>
+    <p class="tagline">SEU PRÓXIMO ENDEREÇO COMEÇA AQUI</p>
+    <a class="cta" href="https://wa.me/5511900000000" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.6 .4V6H6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M5.6 3.6 8.6 6 5.6 8.4Z" fill="currentColor"/></svg>
+      <span><b style="letter-spacing:calc(-1.877 * var(--cu))">FALE</b> <b style="letter-spacing:calc(-1.519 * var(--cu))">COM UM</b> <b style="letter-spacing:calc(-0.564 * var(--cu))">CORRETOR</b></span>
+    </a>
+  </nav>
+</header>
+<main>
+<section class="stage" id="stage" aria-label="Nova Enseada Imóveis">
+  <img class="photo" id="photo" src="assets/casa-piscina.webp" width="1024" height="576" alt="Casa contemporânea com piscina ao entardecer">
+  <div class="lift" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="band" aria-label="Nova Enseada Imóveis">
+    <span class="band-top"></span>
+    <span></span>
+    <h1><span class="sr">NOVA ENSEADA Imóveis</span>
+      <svg viewBox="0 0 1280 190" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs><mask id="brand-cutout"><rect width="1280" height="190" fill="white"/><text x="24" y="166" textLength="1232" lengthAdjust="spacingAndGlyphs" font-family="Hanken, sans-serif" font-size="190" font-weight="900" fill="black" stroke="black" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10">NOVA ENSEADA</text></mask></defs>
+        <rect x="-4" y="-4" width="1288" height="198" fill="#0d1411" mask="url(#brand-cutout)"/>
+        <g fill="#0d1411" aria-hidden="true">
+          <rect class="lid" x="0" y="0" width="640" height="190"/>
+          <rect class="lid" x="640" y="0" width="640" height="190"/>
+        </g>
+      </svg>
+      <span class="brand-subtitle">IMÓVEIS</span>
+    </h1>
+    <span></span>
+    <span class="band-bot"></span>
+  </header>
+
+  <img class="brand-logo" src="logo-nova-enseada.svg" alt="Nova Enseada Imóveis" width="1991" height="789">
+  <section class="copy" aria-label="Apresentação">
+    <p class="headline">UM NOVO ENDEREÇO. UMA NOVA HISTÓRIA.</p>
+  </section>
+</section>
+<section class="properties" id="imoveis" aria-labelledby="properties-title">
+  <div class="properties-heading">
+    <h2 id="properties-title">Encontre seu<br>próximo endereço.</h2>
+    <p class="properties-intro">Um novo lugar para viver a sua história. Conheça os destaques da Nova Enseada Imóveis.</p>
+  </div>
+  <div class="property-toolbar">
+    <div class="property-tabs" role="tablist" aria-label="Finalidade do imóvel">
+      <button class="property-tab" id="buy-tab" role="tab" aria-selected="true" aria-controls="buy-panel" tabindex="0" type="button" data-purpose="comprar">Comprar</button>
+      <button class="property-tab" id="rent-tab" role="tab" aria-selected="false" aria-controls="rent-panel" tabindex="-1" type="button" data-purpose="alugar">Alugar</button>
+    </div>
+    <span class="property-count" id="propertyCount" aria-live="polite">1 empreendimento em destaque</span>
+  </div>
+  <div id="buy-panel" role="tabpanel" aria-labelledby="buy-tab">
+    <article class="property-feature" aria-labelledby="property-name">
+      <div class="property-visual">
+        <button class="property-image-button" id="openPropertyPhoto" type="button" aria-label="Ampliar imagem do empreendimento Villa Palmeiras" aria-haspopup="dialog">
+          <img src="assets/casa-piscina.webp" alt="Casa térrea contemporânea do Villa Palmeiras, com piscina e deck" width="1024" height="576" loading="lazy">
+          <span class="photo-action">AMPLIAR FOTO ↗</span>
+        </button>
+        <p class="property-location"><span>ALAMEDA DAS PALMEIRAS · PRAIA DAS GAIVOTAS</span><span>CASAS TÉRREAS</span></p>
+      </div>
+      <div class="property-details">
+        <h3 id="property-name">Villa Palmeiras</h3>
+        <p class="property-status">Futuro condomínio de casas da Construtora Horizonte</p>
+        <p class="property-address">No coração da Praia das Gaivotas, próximo à Av. das Marés e ao Parque das Palmeiras.</p>
+        <div class="property-specs"><span>3 e 4 suítes</span><span>180 · 240 m²</span><span>Piscina e deck</span></div>
+        <div class="unit-options" role="group" aria-label="Escolha a tipologia">
+          <button class="unit-option" type="button" data-unit="3" aria-pressed="true">3 suítes</button>
+          <button class="unit-option" type="button" data-unit="4" aria-pressed="false">4 suítes</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="price-label">Unidades a partir de</p>
+          <p class="property-price" id="unitPrice">R$ 1.250.000,00</p>
+          <dl class="payment-flow"><div><dt>Ato a partir de</dt><dd id="unitDeposit">R$ 125.000,00</dd></div><div><dt>Mensais a partir de</dt><dd id="unitMonthly">R$ 6.500,00</dd></div></dl>
+        </div>
+        <a class="property-link" id="propertyWhatsApp" href="https://wa.me/5511900000000?text=Ol%C3%A1%21%20Gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20o%20futuro%20lan%C3%A7amento%20Villa%20Palmeiras%2C%20da%20Construtora%20Horizonte%2C%20com%203%20su%C3%ADtes." target="_blank" rel="noopener noreferrer"><span>Saiba mais sobre o lançamento</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <p class="property-note">Fluxo facilitado. Maquete no estande de vendas. Imagem ilustrativa. Valores, condições e disponibilidade sujeitos à confirmação com o corretor.</p>
+      </div>
+    </article>
+  </div>
+  <div id="rent-panel" role="tabpanel" aria-labelledby="rent-tab" hidden>
+    <div class="rental-empty"><h3>Seu próximo endereço de aluguel começa aqui.</h3><p>Conte para a nossa equipe o que você procura e conheça as opções disponíveis para locação.</p><a class="property-link" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Estou%20procurando%20um%20im%C3%B3vel%20para%20alugar." target="_blank" rel="noopener noreferrer">Conversar sobre locação <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="property-contact"><p>O imóvel certo começa com uma boa conversa.</p><a class="contact-link" href="https://wa.me/5511900000000" target="_blank" rel="noopener noreferrer">Fale com um corretor ↗</a></div>
+</section>
+<section class="differences" id="sobre" aria-labelledby="differences-title">
+  <div class="differences-heading">
+    <h2 id="differences-title">Por que escolher<br>a Nova Enseada?</h2>
+    <p class="differences-intro">Mais do que encontrar um imóvel, é importante ter com quem contar.</p>
+  </div>
+  <div class="differences-grid">
+    <article class="difference-item">
+      <h3>Atendimento<br>próximo.</h3>
+      <p>O primeiro passo é entender você. Ouvimos suas prioridades para orientar a busca por um imóvel que faça sentido para a sua vida.</p>
+    </article>
+    <article class="difference-item">
+      <h3>Conhecimento<br>da região.</h3>
+      <p>Um endereço vai além do imóvel. Ajudamos você a olhar para o bairro, a rotina e o que está ao redor antes de escolher.</p>
+    </article>
+    <article class="difference-item">
+      <h3>Acompanhamento<br>da negociação.</h3>
+      <p>Da escolha do imóvel às etapas da negociação, nossa equipe acompanha você com atenção e clareza em cada decisão.</p>
+    </article>
+  </div>
+  <div class="differences-contact">
+    <p>Vamos encontrar o seu próximo endereço?</p>
+    <a class="property-link" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20a%20equipe%20da%20Nova%20Enseada%20sobre%20um%20im%C3%B3vel." target="_blank" rel="noopener noreferrer"><span>Converse com nossa equipe</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+</section>
+<section class="process" id="atendimento" aria-labelledby="process-title">
+  <div class="process-layout">
+    <div class="process-heading">
+      <h2 id="process-title">Como funciona<br>seu atendimento.</h2>
+      <p>Do primeiro contato à negociação, um passo de cada vez para encontrar o seu próximo endereço.</p>
+      <a class="property-link" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20contar%20o%20que%20procuro%20para%20a%20equipe%20da%20Nova%20Enseada." target="_blank" rel="noopener noreferrer"><span>Conte o que você procura</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+    <ol class="process-steps">
+      <li class="process-step">
+        <div><h3>Conte o que<br>você procura.</h3><p>Compartilhe seus planos, a região desejada e o que é importante no seu próximo imóvel. Nossa equipe começa ouvindo você.</p></div>
+      </li>
+      <li class="process-step">
+        <div><h3>Conheça as opções.<br>Agende sua visita.</h3><p>Veja imóveis alinhados ao que você busca e combine com a nossa equipe o melhor momento para conhecer as opções de perto.</p></div>
+      </li>
+      <li class="process-step">
+        <div><h3>Avance com<br>acompanhamento.</h3><p>Ao encontrar o imóvel certo, conte com a Nova Enseada para acompanhar as próximas etapas da negociação.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="faq" id="duvidas" aria-labelledby="faq-title">
+  <div class="faq-layout">
+    <div class="faq-heading">
+      <h2 id="faq-title">Perguntas<br>frequentes.</h2>
+      <p>Encontre respostas para dar o próximo passo com mais clareza.</p>
+      <a class="faq-help" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20com%20a%20Nova%20Enseada." target="_blank" rel="noopener noreferrer">Fale com a nossa equipe ↗</a>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-question"><span>Como recebo informações sobre o Villa Palmeiras?</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="faq-plus-vertical" d="M10 4v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="faq-answer"><p>O Villa Palmeiras é um futuro lançamento da Construtora Horizonte na Praia das Gaivotas, com casas térreas de 3 e 4 suítes. Fale com a nossa equipe para receber a apresentação e consultar valores, condições e disponibilidade.</p><a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20receber%20informa%C3%A7%C3%B5es%20sobre%20o%20futuro%20lan%C3%A7amento%20Villa%20Palmeiras%2C%20da%20Construtora%20Horizonte." target="_blank" rel="noopener noreferrer">Receber informações sobre o lançamento ↗</a></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span>Como agendo uma visita?</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="faq-plus-vertical" d="M10 4v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="faq-answer"><p>Entre em contato pelo WhatsApp e informe qual imóvel gostaria de conhecer e sua disponibilidade de dia e horário. Nossa equipe confirma as possibilidades de visita com você. Para imóveis em lançamento, consulte as formas de apresentação disponíveis.</p><a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20combinar%20uma%20visita%20com%20a%20Nova%20Enseada." target="_blank" rel="noopener noreferrer">Conversar sobre uma visita ↗</a></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span>Vocês atendem compra e locação?</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="faq-plus-vertical" d="M10 4v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="faq-answer"><p>Sim. Conte para a nossa equipe se você quer comprar ou alugar, qual região procura e quais características são importantes para você. A partir dessa conversa, apresentamos as opções disponíveis para o seu perfil.</p><a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Estou%20buscando%20um%20im%C3%B3vel%20para%20comprar%20ou%20alugar." target="_blank" rel="noopener noreferrer">Conte o que você procura ↗</a></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question"><span>Como anuncio meu imóvel com a Nova Enseada?</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="faq-plus-vertical" d="M10 4v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="faq-answer"><p>Fale com a nossa equipe pelo WhatsApp e compartilhe a localização, o tipo do imóvel e algumas fotos. Vamos entender o que você deseja e orientar os próximos passos para apresentar o seu imóvel.</p><a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20anunciar%20meu%20im%C3%B3vel%20com%20a%20Nova%20Enseada." target="_blank" rel="noopener noreferrer">Quero anunciar meu imóvel ↗</a></div>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contato" aria-labelledby="contact-title">
+  <div class="contact-layout">
+    <h2 id="contact-title">Seu próximo<br>endereço começa<br>com uma conversa.</h2>
+    <div class="contact-copy">
+      <p>Comprar, alugar ou anunciar: conte com a nossa equipe para encontrar o próximo passo.</p>
+      <a class="property-link contact-whatsapp" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20com%20um%20corretor%20da%20Nova%20Enseada%20Im%C3%B3veis." target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp.svg" alt="" width="23" height="23" aria-hidden="true"><span>Converse pelo WhatsApp</span></a>
+      <a class="contact-number" href="https://wa.me/5511900000000" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp: +55 (11) 90000-0000">+55 (11) 90000-0000</a>
+    </div>
+  </div>
+  <nav class="contact-intents" aria-label="Converse sobre seu objetivo">
+    <p>Como podemos ajudar?</p>
+    <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Quero%20encontrar%20um%20im%C3%B3vel%20para%20comprar." target="_blank" rel="noopener noreferrer">Quero comprar <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Estou%20buscando%20um%20im%C3%B3vel%20para%20alugar." target="_blank" rel="noopener noreferrer">Quero alugar <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20anunciar%20meu%20im%C3%B3vel%20com%20a%20Nova%20Enseada." target="_blank" rel="noopener noreferrer">Quero anunciar <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </nav>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <a class="footer-brand" href="#topo" aria-label="Nova Enseada Imóveis — voltar ao início"><img src="logo-nova-enseada.svg" alt="Nova Enseada Imóveis" width="1991" height="789" loading="lazy"></a>
+      <p class="footer-description">Seu próximo endereço começa aqui.</p>
+    </div>
+    <nav class="footer-links" aria-label="Navegação do rodapé">
+      <a href="#topo">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">© <span id="footerYear">2026</span> Nova Enseada Imóveis. Projeto demonstrativo com dados fictícios.</p>
+    <div class="developer-credit">
+      <span>Desenvolvido por</span>
+      <details id="developerCredit">
+        <summary><img src="ofalcaodev.svg" alt="" width="603" height="630" loading="lazy"><span>Falcão Dev</span></summary>
+        <nav class="developer-links" aria-label="Links de Falcão Dev">
+          <a href="https://ofalcaodev.com.br" target="_blank" rel="noopener noreferrer">Portfólio</a>
+          <a href="https://www.instagram.com/ofalcaodev/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+      </details>
+    </div>
+    <a class="back-top" href="#topo">Voltar ao topo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+</footer>
+<dialog data-lenis-prevent class="photo-dialog" id="propertyPhotoDialog" aria-labelledby="photoDialogTitle">
+  <img src="assets/casa-piscina.webp" alt="Imagem ampliada do empreendimento Villa Palmeiras" width="1024" height="576" loading="lazy">
+  <div class="photo-dialog-bar"><span id="photoDialogTitle">Villa Palmeiras · Construtora Horizonte · Praia das Gaivotas</span><button class="photo-close" type="button" id="closePropertyPhoto">FECHAR</button></div>
+</dialog>
+<a class="whatsapp-float" href="https://wa.me/5511900000000?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Nova%20Enseada%20Im%C3%B3veis." target="_blank" rel="noopener noreferrer" aria-label="Conversar com a Nova Enseada Imóveis pelo WhatsApp (abre em nova aba)" title="Fale conosco pelo WhatsApp">
+  <img src="assets/whatsapp.svg" alt="" width="32" height="32" aria-hidden="true">
+</a>
+<script>
+(function(){
+  var preloader=document.getElementById('preloader'),loaderStart=performance.now(),loaderFinished=false;
+  function finishLoader(){
+    if(loaderFinished)return;
+    loaderFinished=true;
+    var wait=Math.max(0,1900-(performance.now()-loaderStart));
+    setTimeout(function(){preloader.classList.add('is-done');window.dispatchEvent(new Event('soscale-preloader-done'));setTimeout(function(){preloader.remove();},750);},wait);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishLoader();}
+  else if(document.readyState==='complete'){finishLoader();}
+  else addEventListener('load',finishLoader,{once:true});
+  setTimeout(finishLoader,3000);
+  var stage=document.getElementById('stage'),img=document.getElementById('photo'),band=document.querySelector('.band');
+  var root=document.documentElement,nav=document.querySelector('.nav'),btn=document.getElementById('menuBtn'),
+      links=document.getElementById('navLinks'),label=btn.querySelector('.menu-label');
+  function layout(){return getComputedStyle(root).getPropertyValue('--layout').trim()||'desktop';}
+
+  var header=document.querySelector('.site-header'),properties=document.getElementById('imoveis'),brandFrame=0;
+  function updateNavbarBrand(){
+    var bounds=properties.getBoundingClientRect();
+    header.classList.toggle('has-brand',bounds.top<=header.getBoundingClientRect().bottom+.5&&bounds.left<=.5&&bounds.right>=document.documentElement.clientWidth-.5);
+  }
+  function queueNavbarBrand(){
+    cancelAnimationFrame(brandFrame);brandFrame=requestAnimationFrame(updateNavbarBrand);
+  }
+  addEventListener('scroll',queueNavbarBrand,{passive:true});
+  addEventListener('pageshow',queueNavbarBrand);
+
+  function place(){
+    stage.style.setProperty('--band-h',band.getBoundingClientRect().height+'px');
+    queueNavbarBrand();
+    if(layout()==='desktop'&&nav.classList.contains('is-open'))setMenu(false,false);
+  }
+  function setMenu(open,moveFocus){
+    nav.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',String(open)); label.textContent=open?'FECHAR':'MENU';
+    if(moveFocus!==false){ if(open){var first=links.querySelector('a'); if(first) requestAnimationFrame(function(){first.focus({preventScroll:true})});} else btn.focus(); }
+  }
+  btn.addEventListener('click',function(){setMenu(!nav.classList.contains('is-open'))});
+  links.addEventListener('click',function(e){if(e.target.closest('a')&&layout()!=='desktop')setMenu(false,false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('is-open'))setMenu(false)});
+  document.addEventListener('pointerdown',function(e){if(nav.classList.contains('is-open')&&!nav.contains(e.target))setMenu(false,false)});
+  place(); addEventListener('resize',place); if(window.ResizeObserver) new ResizeObserver(place).observe(stage);
+  if(document.fonts) document.fonts.ready.then(place);
+
+  var developerCredit=document.getElementById('developerCredit');
+  document.addEventListener('pointerdown',function(e){if(!developerCredit.contains(e.target))developerCredit.open=false;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&developerCredit.open){developerCredit.open=false;developerCredit.querySelector('summary').focus();}});
+  developerCredit.addEventListener('focusout',function(e){if(!developerCredit.contains(e.relatedTarget))developerCredit.open=false;});
+  developerCredit.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){developerCredit.open=false;});});
+  document.getElementById('footerYear').textContent=String(new Date().getFullYear());
+  var tabs=[].slice.call(document.querySelectorAll('.property-tab'));
+  function choosePurpose(purpose){
+    tabs.forEach(function(tab){var selected=tab.dataset.purpose===purpose;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});
+    document.getElementById('buy-panel').hidden=purpose!=='comprar';
+    document.getElementById('rent-panel').hidden=purpose!=='alugar';
+    document.getElementById('propertyCount').textContent=purpose==='comprar'?'1 empreendimento em destaque':'Atendimento para locação';
+  }
+  document.querySelectorAll('[data-purpose]').forEach(function(el){el.addEventListener('click',function(){choosePurpose(el.dataset.purpose);});});
+  tabs.forEach(function(tab,index){tab.addEventListener('keydown',function(e){
+    var next;if(e.key==='ArrowRight'||e.key==='ArrowLeft')next=1-index;else if(e.key==='Home')next=0;else if(e.key==='End')next=1;
+    if(next!==undefined){e.preventDefault();choosePurpose(tabs[next].dataset.purpose);tabs[next].focus();}
+  });});
+  var units={'3':{price:'R$ 1.250.000,00',deposit:'R$ 125.000,00',monthly:'R$ 6.500,00'},'4':{price:'R$ 1.680.000,00',deposit:'R$ 168.000,00',monthly:'R$ 8.900,00'}};
+  document.querySelectorAll('.unit-option').forEach(function(button){button.addEventListener('click',function(){
+    var unit=button.dataset.unit,data=units[unit];
+    document.querySelectorAll('.unit-option').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+    document.getElementById('unitPrice').textContent=data.price;document.getElementById('unitDeposit').textContent=data.deposit;document.getElementById('unitMonthly').textContent=data.monthly;
+    document.getElementById('propertyWhatsApp').href='https://wa.me/5511900000000?text='+encodeURIComponent('Olá! Gostaria de receber informações sobre o futuro lançamento Villa Palmeiras, da Construtora Horizonte, com '+unit+' suítes.');
+  });});
+  var faqItems=[].slice.call(document.querySelectorAll('.faq-item')),faqStates=new WeakMap();
+  var faqMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function finishFaq(item,target){
+    item.open=target;item.style.removeProperty('height');item.style.removeProperty('overflow');
+    delete item.dataset.expanded;faqStates.delete(item);
+    item.dispatchEvent(new Event('faqchange',{bubbles:true}));
+  }
+  function setFaq(item,target){
+    var start=item.getBoundingClientRect().height,previous=faqStates.get(item);
+    item.style.height=start+'px';
+    if(previous)previous.animation.cancel();
+    if(faqMotion.matches||!item.animate){finishFaq(item,target);return;}
+    item.open=true;item.dataset.expanded=String(target);item.style.overflow='hidden';
+    var summary=item.querySelector('summary'),answer=item.querySelector('.faq-answer');
+    var border=parseFloat(getComputedStyle(item).borderTopWidth)||0;
+    var end=summary.getBoundingClientRect().height+border+(target?answer.getBoundingClientRect().height:0);
+    item.style.height=end+'px';
+    var state={target:target,animation:item.animate([{height:start+'px'},{height:end+'px'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'})};
+    faqStates.set(item,state);
+    state.animation.onfinish=function(){if(faqStates.get(item)===state)finishFaq(item,target);};
+  }
+  faqItems.forEach(function(item){item.querySelector('summary').addEventListener('click',function(e){
+    e.preventDefault();var current=faqStates.get(item),target=current?!current.target:!item.open;
+    if(target)faqItems.forEach(function(other){var state=faqStates.get(other);if(other!==item&&(state?state.target:other.open))setFaq(other,false);});
+    setFaq(item,target);
+  });});
+  function settleFaqMotion(){if(faqMotion.matches)faqItems.forEach(function(item){var state=faqStates.get(item);if(state){state.animation.cancel();finishFaq(item,state.target);}});}
+  if(faqMotion.addEventListener)faqMotion.addEventListener('change',settleFaqMotion);
+
+  var photoDialog=document.getElementById('propertyPhotoDialog');
+  document.getElementById('openPropertyPhoto').addEventListener('click',function(){photoDialog.showModal();});
+  document.getElementById('closePropertyPhoto').addEventListener('click',function(){photoDialog.close();});
+  photoDialog.addEventListener('click',function(e){if(e.target===photoDialog){var r=photoDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)photoDialog.close();}});
+
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function startEntrance(){
+  if(!root.classList.contains('is-entering')) return;
+  var EXPO='cubic-bezier(0.16,1,0.3,1)', QUART='cubic-bezier(0.76,0,0.24,1)';
+  var img=document.getElementById('photo');
+  var waits=[document.fonts?document.fonts.ready:null,img&&img.decode?img.decode().catch(function(){}):null].filter(Boolean);
+  Promise.race([Promise.all(waits),new Promise(function(r){setTimeout(r,700)})]).then(function(){
+    if(!root.classList.contains('is-entering')) return;
+    window.__soscaleEntrance=true;
+    var desk=(getComputedStyle(root).getPropertyValue('--layout').trim()||'desktop')==='desktop';
+    var lift=desk?6:4, anims=[];
+    function play(el,kf,t,d,e){ if(el) anims.push(el.animate(kf,{delay:t*1000,duration:d*1000,easing:e||EXPO,fill:'both'})); }
+    function rise(px){ return [{opacity:0,transform:'translateY('+px+'px)'},{opacity:1,transform:'none'}]; }
+    var q=function(s){return document.querySelector(s)};
+    [].forEach.call(document.querySelectorAll('.lid'),function(l,i){
+      play(l,[{opacity:1,transform:'scaleY(1)'},{opacity:1,transform:'scaleY(0)'}],.06+i*.07,1.18,QUART);
+    });
+    (desk?[].slice.call(document.querySelectorAll('.nav .col')):[q('.menu-btn')]).forEach(function(el,i){ play(el,rise(lift),.56+i*.07,.72); });
+    play(q('.tagline'),rise(lift),.78,.72);
+    play(q('.headline'),[{transform:'translateY(100%)',clipPath:'inset(-100% -8px 100% -8px)'},{transform:'none',clipPath:'inset(0 -8px 0 -8px)'}],.96,1.16);
+    play(q('.cta'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],1.24,.88);
+    root.classList.remove('is-entering');
+    Promise.all(anims.map(function(a){return a.finished})).then(function(){ anims.forEach(function(a){a.cancel()}); },function(){});
+  });
+  }
+  var preloader=document.getElementById('preloader');
+  if(preloader&&!preloader.classList.contains('is-done'))window.addEventListener('soscale-preloader-done',startEntrance,{once:true});
+  else startEntrance();
+})();
+
+/* Lenis and GSAP share one clock. MatchMedia also cleans up on motion-preference changes. */
+(function(){
+  function initScrollMotion(){
+    if(!window.gsap||!window.ScrollTrigger||!window.Lenis)return;
+    gsap.registerPlugin(ScrollTrigger);
+    var media=gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)',function(){
+      var root=document.documentElement,stage=document.getElementById('stage'),section=document.getElementById('imoveis');
+      var compact=matchMedia('(max-width:699.98px)').matches;
+      root.classList.add('motion-ready');
+      var lenis=new Lenis({duration:1.05,smoothWheel:true,syncTouch:false,anchors:true,autoRaf:false});
+      window.enseadaMotion={lenis:lenis};
+      lenis.on('scroll',ScrollTrigger.update);
+      function tick(time){lenis.raf(time*1000);}
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      var exit=gsap.timeline({scrollTrigger:{id:'hero-transition',trigger:stage,start:'top top',end:function(){return '+='+stage.clientHeight*.9;},pin:true,pinSpacing:false,scrub:true,invalidateOnRefresh:true}});
+      exit.to(stage,{'--transition-shade':.68,duration:1,ease:'none'},0)
+          .to('#photo',{scale:1.1,yPercent:-3,transformOrigin:'50% 50%',duration:1,ease:'none'},0);
+      gsap.timeline({scrollTrigger:{id:'properties-entrance',trigger:section,start:'top bottom',end:'top 24%',scrub:true,invalidateOnRefresh:true}})
+        .fromTo(section,{scale:.88},{scale:1,duration:.85,ease:'none'},0)
+        .from('#properties-title',{y:function(){return innerWidth<700?40:80;},clipPath:'inset(100% 0 0 0)',duration:.7,ease:'power2.out'},0)
+        .from('.properties-intro',{y:compact?20:32,opacity:0,duration:.55,ease:'power2.out'},.2)
+        .from('.property-toolbar',{y:20,opacity:0,duration:.45,ease:'power2.out'},.4);
+      var differences=document.getElementById('sobre');
+      gsap.timeline({scrollTrigger:{id:'differences-entrance',trigger:differences,start:'top 90%',end:'top 10%',scrub:true,invalidateOnRefresh:true}})
+        .from('#differences-title',{y:48,clipPath:'inset(100% 0 0 0)',duration:.7,ease:'power2.out'},0)
+        .from('.differences-intro',{y:24,opacity:0,duration:.55,ease:'power2.out'},.15);
+      var differentialMedia=gsap.matchMedia();
+      differentialMedia.add('(min-width:700px)',function(){
+        var sequence=gsap.timeline({scrollTrigger:{id:'differences-sequence',trigger:differences,start:function(){return 'top top+='+document.querySelector('.site-header').getBoundingClientRect().height;},end:function(){return '+='+Math.max(1200,innerHeight*1.8);},pin:true,pinSpacing:true,scrub:true,invalidateOnRefresh:true}});
+        gsap.utils.toArray('.difference-item').forEach(function(item,index){
+          sequence.fromTo(item,{autoAlpha:0,y:28,clipPath:'inset(0 0 100% 0)'},{autoAlpha:1,y:0,clipPath:'inset(0 0 0% 0)',duration:.9,ease:'power1.inOut'},index*1.15);
+        });
+      });
+      differentialMedia.add('(max-width:699.98px)',function(){
+        gsap.utils.toArray('.difference-item').forEach(function(item,index){
+          gsap.fromTo(item,{autoAlpha:0,y:24,clipPath:'inset(0 0 100% 0)'},{autoAlpha:1,y:0,clipPath:'inset(0 0 0% 0)',ease:'power1.inOut',scrollTrigger:{id:'difference-item-'+index,trigger:item,start:'top 82%',end:function(){return '+='+Math.min(240,innerHeight*.32);},scrub:true,invalidateOnRefresh:true}});
+        });
+      });
+      var process=document.getElementById('atendimento');
+      gsap.from('.process-heading',{y:40,clipPath:'inset(0 0 100% 0)',ease:'power1.inOut',scrollTrigger:{id:'process-heading',trigger:process,start:'top 90%',end:'top 25%',scrub:true,invalidateOnRefresh:true}});
+      gsap.utils.toArray('.process-step').forEach(function(step,index){
+        gsap.fromTo(step,{autoAlpha:0,y:24,clipPath:'inset(0 0 100% 0)'},{autoAlpha:1,y:0,clipPath:'inset(0 0 0% 0)',ease:'power1.inOut',scrollTrigger:{id:'process-step-'+index,trigger:step,start:'top 82%',end:function(){return '+='+Math.min(240,innerHeight*.32);},scrub:true,invalidateOnRefresh:true}});
+      });
+      var faq=document.getElementById('duvidas');
+      gsap.timeline({scrollTrigger:{id:'faq-entrance',trigger:faq,start:'top 90%',end:'clamp(top 25%)',scrub:true,invalidateOnRefresh:true}})
+        .from('.faq-heading',{y:32,clipPath:'inset(0 0 100% 0)',duration:.8,ease:'power1.inOut'},0)
+        .from('.faq-list',{y:24,opacity:0,duration:.7,ease:'power1.inOut'},.15);
+      var contact=document.getElementById('contato');
+      gsap.timeline({scrollTrigger:{id:'contact-entrance',trigger:contact,start:'top 90%',end:'clamp(top 15%)',scrub:true,invalidateOnRefresh:true}})
+        .from('#contact-title',{y:40,clipPath:'inset(0 0 100% 0)',duration:.9,ease:'power1.inOut'},0)
+        .from('.contact-copy',{y:24,opacity:0,duration:.7,ease:'power1.inOut'},.2)
+        .from('.contact-intents',{y:16,opacity:0,duration:.5,ease:'power1.inOut'},.5);
+      var refreshFrame=0,active=true;
+      function refresh(){cancelAnimationFrame(refreshFrame);refreshFrame=requestAnimationFrame(function(){if(active){lenis.resize();ScrollTrigger.refresh();}});}
+      var observer=window.ResizeObserver?new ResizeObserver(refresh):null;
+      if(observer){observer.observe(section);observer.observe(differences);observer.observe(process);observer.observe(contact);}
+      section.querySelectorAll('img').forEach(function(image){image.addEventListener('load',refresh);});
+      if(document.fonts)document.fonts.ready.then(refresh);
+      addEventListener('pageshow',refresh);
+      faq.addEventListener('faqchange',refresh);
+      var dialog=document.getElementById('propertyPhotoDialog');
+      function dialogState(){if(dialog.open)lenis.stop();else{lenis.start();refresh();}}
+      var dialogObserver=new MutationObserver(dialogState);
+      dialogObserver.observe(dialog,{attributes:true,attributeFilter:['open']});
+      if(dialog.open)lenis.stop();
+      refresh();
+      return function(){
+        active=false;cancelAnimationFrame(refreshFrame);differentialMedia.revert();
+        if(observer)observer.disconnect();dialogObserver.disconnect();
+        section.querySelectorAll('img').forEach(function(image){image.removeEventListener('load',refresh);});
+        removeEventListener('pageshow',refresh);faq.removeEventListener('faqchange',refresh);gsap.ticker.remove(tick);lenis.destroy();
+        root.classList.remove('motion-ready');delete window.enseadaMotion;
+      };
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initScrollMotion,{once:true});
+  else initScrollMotion();
+})();
+</script>
+</body>
+</html>
